@@ -1,0 +1,157 @@
+{
+  "version": "v1",
+  "config": {
+    "visState": {
+      "filters": [
+        {
+          "dataId": [
+            "arcs",
+            "events"
+          ],
+          "id": "time-filter",
+          "name": [
+            "ts"
+          ],
+          "type": "timeRange",
+          "enlarged": true,
+          "value": [
+            1756706400000.0,
+            1756720800000.0
+          ]
+        }
+      ],
+      "layers": [
+        {
+          "id": "arcs-layer",
+          "type": "line",
+          "config": {
+            "dataId": "arcs",
+            "label": "Arcs trafic",
+            "color": [
+              30,
+              150,
+              80
+            ],
+            "columns": {
+              "lat0": null,
+              "lng0": null,
+              "lat1": null,
+              "lng1": null
+            },
+            "isVisible": true,
+            "visConfig": {
+              "opacity": 0.9,
+              "thickness": 2.5,
+              "colorRange": {
+                "name": "ColorBrewer RdYlGn-6",
+                "type": "sequential",
+                "category": "ColorBrewer",
+                "colors": [
+                  "#1a9850",
+                  "#66bd63",
+                  "#fee08b",
+                  "#fdae61",
+                  "#f46d43",
+                  "#d73027"
+                ]
+              }
+            }
+          },
+          "visualChannels": {
+            "colorField": {
+              "name": "congestion",
+              "type": "real"
+            },
+            "colorScale": "quantize",
+            "sizeField": {
+              "name": "debit_veh_h",
+              "type": "integer"
+            },
+            "sizeScale": "sqrt"
+          }
+        },
+        {
+          "id": "events-heat",
+          "type": "heatmap",
+          "config": {
+            "dataId": "events",
+            "label": "Événements (heat)",
+            "color": [
+              255,
+              153,
+              31
+            ],
+            "isVisible": true,
+            "visConfig": {
+              "opacity": 0.7,
+              "radius": 40
+            }
+          },
+          "visualChannels": {}
+        }
+      ],
+      "interactionConfig": {
+        "tooltip": {
+          "fieldsToShow": {
+            "arcs": [
+              {
+                "name": "name",
+                "format": null
+              },
+              {
+                "name": "ts",
+                "format": null
+              },
+              {
+                "name": "congestion",
+                "format": ".2f"
+              },
+              {
+                "name": "debit_veh_h",
+                "format": null
+              },
+              {
+                "name": "vitesse_kmh",
+                "format": null
+              }
+            ],
+            "events": [
+              {
+                "name": "name",
+                "format": null
+              },
+              {
+                "name": "type",
+                "format": null
+              },
+              {
+                "name": "ts",
+                "format": null
+              },
+              {
+                "name": "intensity",
+                "format": ".2f"
+              }
+            ]
+          },
+          "enabled": true
+        }
+      },
+      "animationConfig": {
+        "currentTime": 1756706400000.0,
+        "speed": 1
+      }
+    },
+    "mapState": {
+      "bearing": 0,
+      "dragRotate": false,
+      "latitude": 48.8566,
+      "longitude": 2.3522,
+      "pitch": 0,
+      "zoom": 12
+    },
+    "mapStyle": {
+      "styleType": "dark"
+    }
+  }
+}
